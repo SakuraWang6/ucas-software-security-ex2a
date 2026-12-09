@@ -45,8 +45,6 @@ __asm__(
 
 __attribute__((noinline)) void vulnerable(void) {
     char buffer[64];
-    puts("ret2csu: ready");
-    fflush(stdout);
     read(STDIN_FILENO, buffer, 400);
 }
 
