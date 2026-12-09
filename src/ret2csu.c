@@ -52,6 +52,7 @@ __attribute__((noinline)) void vulnerable(void) {
 
 int main(void) {
     setvbuf(stdout, NULL, _IONBF, 0);
+    write(STDOUT_FILENO, "ret2csu: ready\n", 15);
     vulnerable();
     return 0;
 }
