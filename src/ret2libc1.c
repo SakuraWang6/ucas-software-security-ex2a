@@ -4,6 +4,15 @@
 
 const char binsh[] = "/bin/sh";
 
+__asm__(
+    ".text\n"
+    ".global pop_rdi_ret\n"
+    ".type pop_rdi_ret, @function\n"
+    "pop_rdi_ret:\n"
+    "    pop %rdi\n"
+    "    ret\n"
+);
+
 __attribute__((noinline)) void keep_system(void) {
     const char *command = getenv("UCAS_EX2A_KEEP_SYSTEM");
     if (command != NULL) {
