@@ -18,8 +18,8 @@
 docker build --platform linux/amd64 -t ucas-ex2a .
 docker run --rm -it --platform linux/amd64 -v "$PWD:/work" ucas-ex2a
 make clean all
-./scripts/checksec_all.sh
-python3 exploits/run_all.py
+PWNLIB_NOTERM=1 ./scripts/checksec_all.sh
+PWNLIB_NOTERM=1 python3 exploits/run_all.py
 ```
 
 实验程序均为教学用最小样例，只在本地容器中运行。编译选项故意呈现不同的 NX、PIE、Canary 与 RELRO 组合，便于对照分析。
